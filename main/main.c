@@ -1,6 +1,6 @@
-#include "pwm_adc/pwm_adc.h"
+#include "traffic_light/traffic_light_demo.h"
 
 void app_main(void)
 {
-    pwm_adc_start();
+    traffic_light_demo_start();
 }
