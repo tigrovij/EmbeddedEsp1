@@ -1,6 +1,6 @@
-#include "exhaust_fan.h"
+#include "pwm_adc/pwm_adc.h"
 
 void app_main(void)
 {
-    exhaust_fan_start();
+    pwm_adc_start();
 }
