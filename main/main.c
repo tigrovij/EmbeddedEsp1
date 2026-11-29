@@ -1,6 +1,6 @@
-#include "pwm_adc/pwm_adc.h"
+#include "ldr_light/ldr_light_demo.h"
 
 void app_main(void)
 {
-    pwm_adc_start();
+    ldr_light_demo_start();
 }
