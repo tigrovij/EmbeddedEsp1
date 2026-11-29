@@ -1,6 +1,6 @@
-#include "button_demo.h"
+#include "exhaust_fan.h"
 
 void app_main(void)
 {
-    button_demo_start();
+    exhaust_fan_start();
 }
