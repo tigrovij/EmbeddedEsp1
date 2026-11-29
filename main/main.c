@@ -1,6 +1,6 @@
-#include "debounce/debounce.h"
+#include "button_demo.h"
 
 void app_main(void)
 {
-    debounce_start();
+    button_demo_start();
 }
