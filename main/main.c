@@ -1,6 +1,6 @@
-#include "traffic_light/traffic_light_demo.h"
+#include "ldr_light/ldr_light_demo.h"
 
 void app_main(void)
 {
-    traffic_light_demo_start();
+    ldr_light_demo_start();
 }
