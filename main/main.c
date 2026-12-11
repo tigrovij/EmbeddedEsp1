@@ -1,6 +1,6 @@
-#include "ldr_light/ldr_light_demo.h"
+#include "adc_calibration/adc_calibration_demo.h"
 
 void app_main(void)
 {
-    ldr_light_demo_start();
+    adc_calibration_demo_start();
 }
