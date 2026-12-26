@@ -1,4 +1,7 @@
-idf_component_register(SRCS "main.c"
-                            "uart_button_link/uart_button_link.c"
-                       PRIV_REQUIRES esp_driver_gpio esp_driver_uart esp_timer
-                       INCLUDE_DIRS "")
+idf_build_get_property(EXERCISE EXERCISE)
+
+if("${EXERCISE}" STREQUAL "")
+    idf_component_register(SRCS "main.c" INCLUDE_DIRS "")
+else()
+    include("${CMAKE_CURRENT_LIST_DIR}/../Exercises/CMakeLists.txt")
+endif()

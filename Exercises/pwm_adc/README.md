@@ -10,6 +10,5 @@ Curve Fitting. Результат виводиться як `voltage:<вольт
 ШІМ: 20 кГц, 10 біт, заповнення 20–80%. Період форми — 4 с,
 вимірювання кожні 20 мс, усереднення 16 відліків. Serial: 115200 бод.
 
-У `main/main.c` викликати `pwm_adc_start()`, у `main/CMakeLists.txt`
-зареєструвати `pwm_adc/pwm_adc.c` і залежності `esp_adc`, `esp_driver_ledc`.
-Збірка з кореня репозиторію в ESP-IDF terminal: `idf.py build`.
+Збірка з кореня репозиторію в ESP-IDF terminal:
+`idf.py -D EXERCISE=pwm_adc build`.
