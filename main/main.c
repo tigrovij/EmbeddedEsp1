@@ -1,6 +1,6 @@
-#include "adc_calibration/adc_calibration_demo.h"
+#include "uart_button_link/uart_button_link.h"
 
 void app_main(void)
 {
-    adc_calibration_demo_start();
+    uart_button_link_start();
 }
