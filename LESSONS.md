@@ -9,6 +9,8 @@ include directories and component dependencies in [main/CMakeLists.txt](main/CMa
 Reusable drivers live in [components/](components/). Add `ds1307` or `ssd1306`
 to the component's `PRIV_REQUIRES` and include its public header.
 
+To scan an initialized ESP-IDF I²C master bus, add `i2c_scan` to `PRIV_REQUIRES`, include `i2c_scan.h`, and call `i2c_scan_run(bus)`.
+
 | Lesson | Files and notes | Topic and connections |
 | --- | --- | --- |
 | `nonblocking_blink` | [nonblocking_blink](Exercises/nonblocking_blink/) | Timer-driven LEDs on GPIO4/5/6, buttons on GPIO7/8 |
