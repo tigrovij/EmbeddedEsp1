@@ -30,6 +30,7 @@ point in the build directory, so main/main.c remains available for new work.
 | `ldr_light` | [ldr_light](Exercises/ldr_light/) | ADC moving average and LED hysteresis |
 | `adc_calibration` | [ADC calibration](Exercises/adc_calibration/README.md) | Raw and calibrated potentiometer readings |
 | `uart_button_link` | [UART button link](Exercises/uart_button_link/README.md) | ESP32–STM32 button-to-LED link |
+| `rtc_oled` | [RTC and OLED](Exercises/rtc_oled/) | DS1307 date and time on an SSD1306, I²C on GPIO15/16 (requires the exercise app sources) |
 | `spi_frames` or `spi_struct` | [SPI link](Exercises/spi_link/README.md) | Two matching ESP32–STM32 SPI variants |
 
 Each lesson keeps its original pin assignments. Consult its notes and source

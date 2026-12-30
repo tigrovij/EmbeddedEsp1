@@ -4,6 +4,11 @@ set(EXERCISE_NAMES
     traffic_light pwm_adc ldr_light adc_calibration
     uart_button_link spi_frames spi_struct)
 
+# The RTC/OLED drivers are shared with the separately added exercise app.
+if(EXISTS "${CMAKE_CURRENT_LIST_DIR}/rtc_oled/rtc_oled.c")
+    list(APPEND EXERCISE_NAMES rtc_oled)
+endif()
+
 
 if(NOT EXERCISE IN_LIST EXERCISE_NAMES)
     message(FATAL_ERROR "Unknown EXERCISE '${EXERCISE}'. Choose one of ${EXERCISE_NAMES}, or an empty value for the starter.")
@@ -58,6 +63,11 @@ elseif(EXERCISE STREQUAL "uart_button_link")
     set(EXERCISE_HEADER uart_button_link.h)
     set(EXERCISE_START uart_button_link_start)
     list(APPEND EXERCISE_REQUIRES esp_driver_uart)
+elseif(EXERCISE STREQUAL "rtc_oled")
+    set(EXERCISE_SOURCES rtc_oled.c ds1307.c i2c_scan.c oled_display.c)
+    set(EXERCISE_HEADER rtc_oled.h)
+    set(EXERCISE_START rtc_oled_run)
+    list(APPEND EXERCISE_REQUIRES esp_driver_i2c esp_lcd vfs)
 elseif(EXERCISE STREQUAL "spi_frames" OR EXERCISE STREQUAL "spi_struct")
     set(EXERCISE_DIRECTORY spi_link)
     set(EXERCISE_SOURCES spi_link.c)
