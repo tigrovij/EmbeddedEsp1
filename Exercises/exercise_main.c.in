@@ -1,6 +1,0 @@
-#include "@EXERCISE_HEADER@"
-
-void app_main(void)
-{
-    @EXERCISE_START@();
-}

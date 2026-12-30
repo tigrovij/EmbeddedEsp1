@@ -79,12 +79,12 @@ Vref та k у ручній формулі — номінальні наближ
 
 ## Запуск та вимірювання
 
-Вправа запускається через вибір `EXERCISE` у збірці.
+Для запуску виклич `adc_calibration_demo_start()` з `app_main()`. У `main/CMakeLists.txt` додай `adc_calibration_demo.c`, каталог його заголовків і залежності `esp_adc` та `log`.
 
 В ініціалізованому ESP-IDF терміналі з кореня репозиторію:
 
 ```powershell
-idf.py -D EXERCISE=adc_calibration build
+idf.py build
 idf.py -p <COM-port> flash monitor
 ```
 

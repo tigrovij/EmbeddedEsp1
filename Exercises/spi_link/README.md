@@ -17,11 +17,8 @@ and returns the STM32 response to the previous request. The struct exchange
 sends one sequence byte, waits 10 ms, and clocks out the 16-byte STM32 reply
 using a second CS assertion. It uses the native struct layout on these boards.
 
-Build from an initialized ESP-IDF terminal in the repository root:
+Call `spi_link_run_frames()` or `spi_link_run_struct()` from `app_main()`. In `main/CMakeLists.txt`, add `spi_link.c`, its include directory, and dependencies `esp_driver_gpio`, `esp_driver_spi` and `log`. Build from an initialized ESP-IDF terminal in the repository root:
 
 ~~~powershell
-idf.py -D EXERCISE=spi_frames build
+idf.py build
 ~~~
-
-Use `EXERCISE=spi_struct` for the sequence-byte and struct variant.
-Return to the starter with `idf.py -D EXERCISE= build`.

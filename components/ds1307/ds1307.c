@@ -55,6 +55,17 @@ static unsigned weekday_for_date(const ds1307_datetime_t *datetime)
     return (6 + days_since_2000 + datetime->day - 1) % 7 + 1;
 }
 
+esp_err_t ds1307_add_device(i2c_master_bus_handle_t bus, i2c_master_dev_handle_t *device)
+{
+    const i2c_device_config_t config =
+    {
+        .dev_addr_length = I2C_ADDR_BIT_LEN_7,
+        .device_address = DS1307_ADDRESS,
+        .scl_speed_hz = 100000,
+    };
+    return i2c_master_bus_add_device(bus, &config, device);
+}
+
 esp_err_t ds1307_read_datetime(i2c_master_dev_handle_t device, ds1307_datetime_t *datetime)
 {
     const uint8_t first_register = SECONDS_REGISTER;

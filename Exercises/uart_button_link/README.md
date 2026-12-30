@@ -49,11 +49,11 @@ STM32 приймає байти через IRQ USART1 і опитує кнопк
 
 **ESP-IDF, репозиторій EmbeddedEsp1**
 
-Код та host-тест збережені у `Exercises/uart_button_link/`.
+Код та host-тест збережені у `Exercises/uart_button_link/`. Для запуску виклич `uart_button_link_start()` з `app_main()`. У `main/CMakeLists.txt` додай `uart_button_link.c`, каталог його заголовків і залежності `esp_driver_gpio`, `esp_driver_uart` та `esp_timer`.
 З ініціалізованого ESP-IDF термінала в корені репозиторію:
 
 ~~~powershell
-idf.py -D EXERCISE=uart_button_link build
+idf.py build
 idf.py -p <ESP_COM> flash monitor
 ~~~
 **STM32, репозиторій CubeMX/stm32_start:**
