@@ -22,7 +22,7 @@ To scan an initialized ESP-IDF I²C master bus, add `i2c_scan` to `PRIV_REQUIRES
 | `ldr_light` | [ldr_light](Exercises/ldr_light/) | ADC moving average and LED hysteresis |
 | `adc_calibration` | [ADC calibration](Exercises/adc_calibration/README.md) | Raw and calibrated potentiometer readings |
 | `uart_button_link` | [UART button link](Exercises/uart_button_link/README.md) | ESP32–STM32 button-to-LED link |
-| `rtc_oled` | `Exercises/rtc_oled/` | DS1307 date and time on an SSD1306, I²C on GPIO15/16 |
+| `rtc_oled` | `Exercises/rtc_oled/` | DS1307 date and time and BME280 weather on an SSD1306, I²C on GPIO15/16 |
 | `spi_link` | [SPI link](Exercises/spi_link/README.md) | Two matching ESP32–STM32 SPI variants |
 
 Each lesson keeps its original pin assignments. Consult its notes and source
