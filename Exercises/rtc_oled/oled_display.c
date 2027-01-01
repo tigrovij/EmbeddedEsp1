@@ -11,11 +11,12 @@ enum
     PAGE_HEIGHT = 8,
     GLYPH_WIDTH = 5,
     GLYPH_HEIGHT = 7,
+    DEGREE_GLYPH = 127,
 };
 
 static uint8_t pixels[SSD1306_WIDTH * SSD1306_HEIGHT / PAGE_HEIGHT];
 
-// Only the characters used by HH:MM:SS and EEE DD.MM.YYYY.
+// Characters used in the date, time and weather labels.
 static const uint8_t glyphs[128][GLYPH_HEIGHT] =
 {
     ['0'] = {14, 17, 17, 17, 17, 17, 14},
@@ -45,19 +46,53 @@ static const uint8_t glyphs[128][GLYPH_HEIGHT] =
     ['r'] = {0, 0, 22, 25, 16, 16, 16},
     ['t'] = {8, 8, 30, 8, 8, 9, 6},
     ['u'] = {0, 0, 17, 17, 17, 17, 15},
+    ['-'] = {0, 0, 0, 14, 0, 0, 0},
+    ['%'] = {25, 25, 2, 4, 8, 19, 19},
+    ['C'] = {14, 17, 16, 16, 16, 17, 14},
+    ['H'] = {17, 17, 17, 31, 17, 17, 17},
+    ['P'] = {30, 17, 17, 30, 16, 16, 16},
+    ['R'] = {30, 17, 17, 30, 20, 18, 17},
+    ['p'] = {0, 0, 30, 17, 30, 16, 16},
+    [DEGREE_GLYPH] = {6, 9, 9, 6, 0, 0, 0},
 };
 
-// Draws scaled, horizontally centered text into the OLED framebuffer at the given row.
-static void draw_centered_text(const char *text, unsigned y, unsigned scale_x, unsigned scale_y)
+// Reads one glyph, treating the UTF-8 degree symbol as a single character.
+static unsigned read_glyph(const unsigned char **text)
 {
-    const unsigned advance = (GLYPH_WIDTH + 1) * scale_x;
-    const unsigned length = strlen(text);
-    const unsigned width = length * advance - scale_x;
-    unsigned x = (SSD1306_WIDTH - width) / 2;
-    for (unsigned index = 0; index < length; ++index)
+    const unsigned char *cursor = *text;
+    const unsigned character = cursor[0];
+    if (character == 0xC2 && cursor[1] == 0xB0)
     {
-        const unsigned character = (unsigned char)text[index];
-        const uint8_t *glyph = glyphs[character < 128 ? character : ' '];
+        *text = cursor + 2;
+        return DEGREE_GLYPH;
+    }
+
+    *text = cursor + 1;
+    return character < 128 ? character : ' ';
+}
+
+// Draws scaled, horizontally centered text into the OLED framebuffer at the given row.
+static void draw_centered_text(const char *text, unsigned y, unsigned scale)
+{
+    const unsigned advance = (GLYPH_WIDTH + 1) * scale;
+    const unsigned char *cursor = (const unsigned char *)text;
+    unsigned length = 0;
+    while (*cursor != '\0')
+    {
+        read_glyph(&cursor);
+        ++length;
+    }
+    if (length == 0 || length > (SSD1306_WIDTH + scale) / advance)
+    {
+        return;
+    }
+
+    const unsigned width = length * advance - scale;
+    unsigned x = (SSD1306_WIDTH - width) / 2;
+    cursor = (const unsigned char *)text;
+    while (*cursor != '\0')
+    {
+        const uint8_t *glyph = glyphs[read_glyph(&cursor)];
         for (unsigned row = 0; row < GLYPH_HEIGHT; ++row)
         {
             for (unsigned column = 0; column < GLYPH_WIDTH; ++column)
@@ -67,11 +102,11 @@ static void draw_centered_text(const char *text, unsigned y, unsigned scale_x, u
                     continue;
                 }
 
-                const unsigned left = x + column * scale_x;
-                const unsigned top = y + row * scale_y;
-                for (unsigned py = top; py < top + scale_y; ++py)
+                const unsigned left = x + column * scale;
+                const unsigned top = y + row * scale;
+                for (unsigned py = top; py < top + scale; ++py)
                 {
-                    for (unsigned px = left; px < left + scale_x; ++px)
+                    for (unsigned px = left; px < left + scale; ++px)
                     {
                         pixels[(py / PAGE_HEIGHT) * SSD1306_WIDTH + px] |= 1U << (py % PAGE_HEIGHT);
                     }
@@ -82,16 +117,14 @@ static void draw_centered_text(const char *text, unsigned y, unsigned scale_x, u
     }
 }
 
-// Renders the formatted time and date and sends the complete frame to the OLED.
-esp_err_t oled_display_show(esp_lcd_panel_handle_t panel, const char *time, const char *date)
+// Renders both clock rows and the three weather rows into one OLED frame.
+esp_err_t oled_display_show(esp_lcd_panel_handle_t panel, const oled_display_values_t *values)
 {
-    if (strlen(time) != 8 || strlen(date) != 14)
-    {
-        return ESP_ERR_INVALID_ARG;
-    }
-
     memset(pixels, 0, sizeof(pixels));
-    draw_centered_text(time, 11, 2, 3);
-    draw_centered_text(date, 40, 1, 2);
+    draw_centered_text(values->time, 1, 2);
+    draw_centered_text(values->date, 18, 1);
+    draw_centered_text(values->temperature, 29, 1);
+    draw_centered_text(values->humidity, 40, 1);
+    draw_centered_text(values->pressure, 51, 1);
     return esp_lcd_panel_draw_bitmap(panel, 0, 0, SSD1306_WIDTH, SSD1306_HEIGHT, pixels);
 }
